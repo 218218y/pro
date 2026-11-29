@@ -10,14 +10,12 @@
 // - The current UI/runtime no longer depends on App.dom. To avoid keeping dead code
 //   around, we only install the minimal adapter pieces that are still used.
 
-import type { AppContainer, BrowserNamespaceLike, PlatformNamespace } from '../../../../types';
+import type { AppContainer, PlatformNamespace } from '../../../../types';
 
 import { assertApp, assertBrowserDocument } from '../../runtime/api.js';
 import { ensurePlatformRoot } from '../../runtime/app_roots_access.js';
 import { ensureBrowserDomState, ensureBrowserSurface } from '../../runtime/browser_surface_access.js';
 import { installStableSurfaceMethod } from '../../runtime/stable_surface_methods.js';
-
-type BrowserDomSurface = BrowserNamespaceLike;
 
 type CanvasFactory = NonNullable<PlatformNamespace['createCanvas']>;
 
@@ -59,7 +57,7 @@ export function installBrowserDomAdapter(app: unknown): AppContainer {
   const App = assertApp(app, 'adapters/browser/dom.install');
 
   // Ensure parent namespaces exist.
-  const browser: BrowserDomSurface = ensureBrowserSurface(App);
+  ensureBrowserSurface(App);
   const platform = ensurePlatformSurface(App);
 
   // Require an injected document (Pure ESM boot).
@@ -72,9 +70,6 @@ export function installBrowserDomAdapter(app: unknown): AppContainer {
   installStableSurfaceMethod<CanvasFactory>(platform, 'createCanvas', '__wpCreateCanvas', () => {
     return createCanvasFactory(doc);
   });
-
-  // Keep the local binding live for future adapter expansion / tests.
-  void browser;
 
   return App;
 }

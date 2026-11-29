@@ -71,6 +71,5 @@ export function isConfigScalarKey(key: unknown): key is ConfigScalarKey {
 }
 
 type MissingConfigScalarKey = Exclude<ConfigScalarKey, (typeof CONFIG_SCALAR_KEYS)[number]>;
-type AssertNoMissingConfigScalarKey = MissingConfigScalarKey extends never ? true : never;
-const CONFIG_SCALAR_KEYS_COMPLETE: AssertNoMissingConfigScalarKey = true;
-void CONFIG_SCALAR_KEYS_COMPLETE;
+type AssertNoMissing<T extends never> = T;
+type _ConfigScalarKeysComplete = AssertNoMissing<MissingConfigScalarKey>;

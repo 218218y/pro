@@ -46,7 +46,6 @@ export function __wp_historyBatch(App: AppContainer, meta: ActionMetaLike, fn: (
   }
 }
 
-export function __wp_str(App: AppContainer, v: unknown): string {
-  void App;
+export function __wp_str(_app: AppContainer, v: unknown): string {
   return formatIdentityValue(readIdentityValue(v));
 }

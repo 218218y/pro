@@ -62,7 +62,8 @@ export function useOrderPdfSketchPreviewViewportStateAdapters(
       const body = docMaybe?.body;
       if (!body) return;
       body.setAttribute('data-door-status', next ? 'open' : 'closed');
-      void body.offsetHeight;
+      // Force layout after changing the door-status attribute.
+      const _layoutHeight = body.offsetHeight;
     },
     [app, docMaybe]
   );

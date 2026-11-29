@@ -1,6 +1,6 @@
 # Legacy / fallback audit
 
-Generated at: 2026-11-24T15:46:05.185Z
+Generated at: 2026-11-29T11:39:53.042Z
 
 ## Summary
 

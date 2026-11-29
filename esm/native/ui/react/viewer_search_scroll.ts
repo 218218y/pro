@@ -70,7 +70,7 @@ export function revealViewerSearchTarget(scroller: HTMLElement, target: HTMLElem
 
   target.classList.remove('wp-r-search-target-flash');
   // Restart the animation if the same result was selected again.
-  void target.offsetWidth;
+  const _layoutWidth = target.offsetWidth;
   target.classList.add('wp-r-search-target-flash');
   const view = target.ownerDocument.defaultView;
   const timeout = view?.setTimeout(() => target.classList.remove('wp-r-search-target-flash'), 2100);

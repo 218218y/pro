@@ -58,6 +58,7 @@ export function setBodyDoorStatusForExportNotes(App: AppContainer, isOpen: boole
     const doc = getDocumentMaybe(App);
     if (!doc || !doc.body) return;
     doc.body.setAttribute('data-door-status', isOpen ? 'open' : 'closed');
-    void doc.body.offsetHeight;
+    // Force layout after changing the door-status attribute.
+    const _layoutHeight = doc.body.offsetHeight;
   });
 }

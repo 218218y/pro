@@ -211,8 +211,9 @@ export function installPlatform(rootApp: AppContainer): AppContainer['platform']
         op: 'toolsRuntime.install',
         fatal: false,
       });
-    } catch (reporterError) {
-      void reporterError;
+    } catch {
+      // Reporting must not replace the original installation failure.
+      throw error;
     }
     throw error;
   }

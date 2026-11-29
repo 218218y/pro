@@ -91,9 +91,6 @@ export function installDomainApi(app: unknown): AppContainer {
     textures: texturesActions,
   } = ensureDomainApiNamespaces(App);
 
-  void dividersActions;
-  void groovesActions;
-
   const {
     readConfig,
     readUi,

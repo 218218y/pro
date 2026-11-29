@@ -25,12 +25,12 @@ import { runSavedColorPerfStep } from './design_tab_saved_colors_perf_runtime.js
 
 export async function saveCustomColorByName(
   app: AppContainer,
-  savedColors: SavedColor[],
-  orderedSwatches: SavedColor[],
+  _savedColors: SavedColor[],
+  _orderedSwatches: SavedColor[],
   draftColor: string,
   draftTextureData: string | null,
   name: string,
-  applyColorChoice: DesignTabApplyColorChoice,
+  _applyColorChoice: DesignTabApplyColorChoice,
   idFactory?: () => string
 ): Promise<DesignTabColorActionResult> {
   const trimmedName = trim(name);
@@ -74,9 +74,6 @@ export async function saveCustomColorByName(
     return buildDesignTabColorActionFailure('save-custom-color', 'error', { id, name: trimmedName });
   }
 
-  void applyColorChoice;
-  void savedColors;
-  void orderedSwatches;
   return buildDesignTabColorActionSuccess('save-custom-color', {
     id,
     name: trimmedName,

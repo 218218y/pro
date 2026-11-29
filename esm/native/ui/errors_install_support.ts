@@ -234,8 +234,7 @@ export function consoleReportError(
   }
 }
 
-export function ensureErrorsRenderLoopBestEffort(App: AppContainer, reportNonFatal: ReportNonFatalFn): void {
-  void reportNonFatal;
+export function ensureErrorsRenderLoopBestEffort(App: AppContainer, _reportNonFatal: ReportNonFatalFn): void {
   runPlatformWakeupFollowThrough(App, { touchActivity: false });
 }
 

@@ -128,10 +128,9 @@ export function createRenderLoopFrontOverlayHelpers(
 
   function tryHideMirrorSurface(
     obj: UnknownRecord | null,
-    tex: unknown,
+    _tex: unknown,
     mirrorsToHide: UnknownRecord[]
   ): boolean {
-    void tex;
     if (!obj || !obj.isMesh) return false;
     if (!isTaggedMirrorSurface(obj)) return false;
     if (obj.visible === false) return true;

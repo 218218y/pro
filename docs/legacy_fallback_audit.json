@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T15:46:05.185Z",
+  "generatedAt": "2026-11-29T11:39:53.042Z",
   "sourceRoot": "esm",
   "summary": {
     "totalOccurrences": 622,
@@ -1653,7 +1653,7 @@
     },
     {
       "file": "esm/native/adapters/browser/dom.ts",
-      "line": 42,
+      "line": 40,
       "term": "fallback",
       "category": "browser-adapter",
       "text": "// browser-canvas-capability-fallback: fall back to a DOM canvas when OffscreenCanvas construction fails."

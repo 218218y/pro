@@ -20,7 +20,7 @@ export function ensureInteriorLayoutHoverPreview(
     const root = shared.wardrobeGroup(App);
     if (!root) return null;
 
-    let existing = shared.cacheValue(App, 'interiorLayoutHoverPreview');
+    const existing = shared.cacheValue(App, 'interiorLayoutHoverPreview');
     if (existing) {
       const cached = shared.asPreviewGroup(existing);
       if (cached && cached.isGroup) {
@@ -53,8 +53,6 @@ export function ensureInteriorLayoutHoverPreview(
           // ignore invalid stale parent pointers
         }
         shared.writeCacheValue(App, 'interiorLayoutHoverPreview', null);
-        existing = null;
-        void existing;
       }
     }
 

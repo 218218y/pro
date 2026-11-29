@@ -73,7 +73,6 @@ export function setInteriorLayoutHoverPreview(
   shared.ops(App);
 
   const THREE = input.THREE || shared.getThreeMaybe(App) || null;
-  void THREE;
 
   const group = shared.asPreviewGroup(ensureInteriorLayoutHoverPreview(shared, { App, THREE }));
   if (!group) return null;

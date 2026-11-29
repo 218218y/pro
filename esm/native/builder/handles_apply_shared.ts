@@ -123,9 +123,8 @@ function isShoeDrawerDefaultNoHandleId(id: string): boolean {
 function createHandleTypeResolver(
   App: AppContainer,
   cfgSnapshot: HandlesConfigSnapshot,
-  getEdgeHandleVariant: (id: unknown) => EdgeHandleVariant
+  _getEdgeHandleVariant: (id: unknown) => EdgeHandleVariant
 ): (id: unknown, stackKey?: 'top' | 'bottom', defaultNoHandle?: boolean) => string {
-  void getEdgeHandleVariant;
   const cfg = cfgSnapshot.cfg;
   const hm = cfgSnapshot.handlesMap;
   const splitDoorsBottomMap = cfgSnapshot.splitDoorsBottomMap;

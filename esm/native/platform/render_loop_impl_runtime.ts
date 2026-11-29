@@ -69,7 +69,6 @@ export function createInstalledRenderAnimate(
     asRecord,
     frontOverlayState: __frontOverlay.frontOverlayState,
     applyOpacityScale: (_app, node, alpha) => {
-      void _app;
       __frontOverlay.applyOpacityScale(node, alpha);
     },
     collectFrontOverlayNodes: __frontOverlay.collectFrontOverlayNodes,

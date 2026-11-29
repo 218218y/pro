@@ -84,10 +84,7 @@ export function useOrderPdfOverlayComponentApis(args: {
   docMaybe: Document | null;
   winMaybe: Window | null;
 }): OrderPdfOverlayControllerApis {
-  const { app, fb, docMaybe, winMaybe } = args;
-  void app;
-  void fb;
-  void docMaybe;
+  const { winMaybe } = args;
   const richProgrammaticApi = useOrderPdfOverlayRichProgrammatic(winMaybe);
 
   const runtimeApi = useMemo(

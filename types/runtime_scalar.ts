@@ -78,11 +78,8 @@ type MissingRuntimeActionScalarKey = Exclude<
   RuntimeActionScalarKey,
   (typeof RUNTIME_ACTION_SCALAR_KEYS)[number]
 >;
-type AssertNoMissingRuntimeActionScalarKey = MissingRuntimeActionScalarKey extends never ? true : never;
-const RUNTIME_ACTION_SCALAR_KEYS_COMPLETE: AssertNoMissingRuntimeActionScalarKey = true;
-void RUNTIME_ACTION_SCALAR_KEYS_COMPLETE;
+type AssertNoMissing<T extends never> = T;
+type _RuntimeActionScalarKeysComplete = AssertNoMissing<MissingRuntimeActionScalarKey>;
 
 type MissingRuntimeScalarKey = Exclude<RuntimeScalarKey, (typeof RUNTIME_SCALAR_KEYS)[number]>;
-type AssertNoMissingRuntimeScalarKey = MissingRuntimeScalarKey extends never ? true : never;
-const RUNTIME_SCALAR_KEYS_COMPLETE: AssertNoMissingRuntimeScalarKey = true;
-void RUNTIME_SCALAR_KEYS_COMPLETE;
+type _RuntimeScalarKeysComplete = AssertNoMissing<MissingRuntimeScalarKey>;

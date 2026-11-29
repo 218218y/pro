@@ -79,7 +79,7 @@ export function createCornerConnectorPlinthShape(
   return shape;
 }
 
-function appendCornerConnectorBase(setup: CornerConnectorSetup, metrics: CornerConnectorShellMetrics): void {
+function appendCornerConnectorBase(setup: CornerConnectorSetup, _metrics: CornerConnectorShellMetrics): void {
   const {
     THREE,
     mx,
@@ -210,8 +210,6 @@ function appendCornerConnectorBase(setup: CornerConnectorSetup, metrics: CornerC
 
   appendPlate('corner_pent_floor', startY, plateShape);
   appendPlate('corner_pent_ceil', startY + wingH - woodThick, plateShape);
-
-  void metrics;
 }
 
 export function applyCornerConnectorShellBase(

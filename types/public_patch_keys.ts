@@ -210,20 +210,14 @@ export const PUBLIC_CONFIG_PATCH_KEYS = [
 export const PUBLIC_MODE_PATCH_KEYS = ['primary', 'opts'] as const;
 export const PUBLIC_META_PATCH_KEYS = ['dirty'] as const;
 
-type AssertNoMissing<T> = [T] extends [never] ? true : never;
-const UI_PATCH_KEYS_COMPLETE: AssertNoMissing<Exclude<keyof UiState, (typeof PUBLIC_UI_PATCH_KEYS)[number]>> =
-  true;
-const UI_RAW_PATCH_KEYS_COMPLETE: AssertNoMissing<
+type AssertNoMissing<T extends never> = T;
+type _UiPatchKeysComplete = AssertNoMissing<Exclude<keyof UiState, (typeof PUBLIC_UI_PATCH_KEYS)[number]>>;
+type _UiRawPatchKeysComplete = AssertNoMissing<
   Exclude<keyof UiRawInputsLike, (typeof PUBLIC_UI_RAW_PATCH_KEYS)[number]>
-> = true;
-const RUNTIME_PATCH_KEYS_COMPLETE: AssertNoMissing<
+>;
+type _RuntimePatchKeysComplete = AssertNoMissing<
   Exclude<keyof RuntimeStateLike, (typeof PUBLIC_RUNTIME_PATCH_KEYS)[number]>
-> = true;
-const CONFIG_PATCH_KEYS_COMPLETE: AssertNoMissing<
+>;
+type _ConfigPatchKeysComplete = AssertNoMissing<
   Exclude<PublicConfigDataKey, (typeof PUBLIC_CONFIG_PATCH_KEYS)[number]>
-> = true;
-
-void UI_PATCH_KEYS_COMPLETE;
-void UI_RAW_PATCH_KEYS_COMPLETE;
-void RUNTIME_PATCH_KEYS_COMPLETE;
-void CONFIG_PATCH_KEYS_COMPLETE;
+>;

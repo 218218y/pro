@@ -27,7 +27,7 @@ import { runSavedColorPerfStep } from './design_tab_saved_colors_perf_runtime.js
 
 export async function reorderSavedColorSwatches(
   app: AppContainer,
-  savedColors: SavedColor[],
+  _savedColors: SavedColor[],
   orderedSwatches: SavedColor[],
   dragId: string,
   overId: string | null,
@@ -68,7 +68,6 @@ export async function reorderSavedColorSwatches(
   );
   if (!committed) return buildDesignTabColorActionFailure('reorder-swatches', 'error');
 
-  void savedColors;
   return buildDesignTabColorActionSuccess('reorder-swatches');
 }
 
@@ -108,10 +107,10 @@ export async function toggleSavedColorLock(
 export async function deleteSavedColor(
   app: AppContainer,
   savedColors: SavedColor[],
-  orderedSwatches: SavedColor[],
+  _orderedSwatches: SavedColor[],
   colorChoice: string,
   id: string,
-  applyColorChoice: DesignTabApplyColorChoice
+  _applyColorChoice: DesignTabApplyColorChoice
 ): Promise<DesignTabColorActionResult> {
   const targetId = trim(id);
   if (!targetId) return buildDesignTabColorActionFailure('delete-color', 'missing-selection');
@@ -151,9 +150,6 @@ export async function deleteSavedColor(
       name: trim(existing.name),
     });
   }
-
-  void applyColorChoice;
-  void orderedSwatches;
 
   return buildDesignTabColorActionSuccess('delete-color', {
     id: targetId,

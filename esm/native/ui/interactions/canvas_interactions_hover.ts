@@ -57,7 +57,6 @@ export function createCanvasHoverInteractionOps(
   };
 
   const onPointerMove: EventListener = e => {
-    const now = Date.now();
     try {
       const xy = getClientXY(e, App);
       if (!xy) return;
@@ -81,7 +80,6 @@ export function createCanvasHoverInteractionOps(
     }
 
     rectOps.invalidateRectCache();
-    return void now;
   };
 
   const onPointerLeave: EventListener = () => {

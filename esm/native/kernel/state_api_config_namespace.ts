@@ -32,5 +32,4 @@ export function installStateApiConfigNamespace(ctx: StateApiConfigNamespaceInsta
   installStateApiConfigNamespaceCore(ctx);
   installStateApiConfigNamespaceMaps(ctx);
   installStateApiConfigNamespaceScalars(ctx);
-  void ctx.paintConfigReplaceKeys;
 }

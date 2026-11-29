@@ -2,13 +2,8 @@
 
 import type { AppContainer } from '../../../../types/app.js';
 import type { NotesExportTransformLike } from './export_canvas_engine.js';
-import { readRuntimeScalarOrDefaultFromApp, applyViewportSketchMode } from '../../services/api.js';
 import { applyExportWallColorOverride } from './export_canvas_scene_wall.js';
-import {
-  getProjectNameForExport,
-  refreshSceneAndRebuildForExport,
-  renderSceneForExport,
-} from './export_canvas_scene_render.js';
+import { getProjectNameForExport, renderSceneForExport } from './export_canvas_scene_render.js';
 import {
   isNotesEnabledForExport,
   renderAllNotesForExportCanvas,
@@ -18,12 +13,6 @@ import {
 
 export function _applyExportWallColorOverride(App: AppContainer): () => void {
   return applyExportWallColorOverride(App);
-}
-
-function _refreshSceneAndRebuild(App: AppContainer): void {
-  void readRuntimeScalarOrDefaultFromApp;
-  void applyViewportSketchMode;
-  refreshSceneAndRebuildForExport(App);
 }
 
 export function _renderSceneForExport(
@@ -61,5 +50,3 @@ export function _setDoorsOpenForExport(App: AppContainer, isOpen: boolean): void
 export function _setBodyDoorStatusForNotes(App: AppContainer, isOpen: boolean): void {
   setBodyDoorStatusForExportNotes(App, isOpen);
 }
-
-void _refreshSceneAndRebuild;
