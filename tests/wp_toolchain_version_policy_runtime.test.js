@@ -288,7 +288,7 @@ test('dependency refresh scripts synchronize policy docs and offline package ven
   assert.match(scripts['deps:update:recommended'] || '', /npm update .*oxc-parser/u);
   assert.equal(
     scripts['deps:update:oxc'],
-    'npm install --save-dev oxc-parser@0 && npm run deps:update:sync-generated && npm run deps:update:oxc:verify'
+    'npm install --save-dev --save-exact=false --save-prefix="^" oxc-parser@0 && npm run deps:update:sync-generated && npm run deps:update:oxc:verify'
   );
   assert.match(scripts['deps:update:oxc:verify'] || '', /wp_ast_adapter_runtime\.test\.js/u);
   assert.match(scripts['deps:update:oxc:verify'] || '', /offline_repair_toolchain_contracts\.test\.js/u);

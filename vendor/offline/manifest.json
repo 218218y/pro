@@ -14,31 +14,31 @@
     }
   },
   "ast": {
-    "version": "0.160.0",
-    "compatibleProjectRange": ">=0.160.0 <0.161.0",
+    "version": "0.161.0",
+    "compatibleProjectRange": ">=0.161.0 <0.162.0",
     "packages": [
       {
         "lockPath": "node_modules/oxc-parser",
         "installPath": "node_modules/oxc-parser",
-        "file": "vendor/offline/ast/oxc-parser-0.160.0.tgz",
-        "url": "https://registry.npmjs.org/oxc-parser/-/oxc-parser-0.160.0.tgz",
-        "integrity": "sha512-IIc9PydmdnTcH1hucWCHfTUbAuHWPDEs8+WlmW7td3jJnaYrbzvPQgcc99FEJc0gURrVU8EskpAr2VMyJ8VbzA=="
+        "file": "vendor/offline/ast/oxc-parser-0.161.0.tgz",
+        "url": "https://registry.npmjs.org/oxc-parser/-/oxc-parser-0.161.0.tgz",
+        "integrity": "sha512-l1gf4O5aRXIAcrxqknUJMWH+qVTG9v2AeBNrHz7EDxn8ncoZa/1qy/6Wy8M8EGngcZrxK4Jt00kIH3yebLWiGA=="
       },
       {
         "lockPath": "node_modules/@oxc-project/types",
         "installPath": "node_modules/@oxc-project/types",
-        "file": "vendor/offline/ast/types-0.160.0.tgz",
-        "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
-        "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="
+        "file": "vendor/offline/ast/types-0.161.0.tgz",
+        "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
+        "integrity": "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="
       }
     ],
     "bindings": {
       "linux-x64": {
         "lockPath": "node_modules/@oxc-parser/binding-linux-x64-gnu",
         "installPath": "node_modules/@oxc-parser/binding-linux-x64-gnu",
-        "file": "vendor/offline/ast/binding-linux-x64-gnu-0.160.0.tgz",
-        "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.160.0.tgz",
-        "integrity": "sha512-v44/JCrzpIof2jAJwF9W1j9l7mZKEaKihd8vBECBaNyIPcOiO4dtkeGX51MxnGmrJbsltdvTJb60VXLyMyAD2w=="
+        "file": "vendor/offline/ast/binding-linux-x64-gnu-0.161.0.tgz",
+        "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.161.0.tgz",
+        "integrity": "sha512-ON0kPWLOJx9eS9439MjARiYqiI8GsbqV6QMYpNZiFy/Qbv8C6ZOksI5FIQNBT9tkd/29bk12HlqGaAPNwN8Vgg=="
       }
     }
   },
@@ -1239,6 +1239,6 @@
         ]
       }
     },
-    "lockfileSha256": "15cc0af7aa307b8169aed7aa5ce08ddc059672c5c449849591845b0d192c6dba"
+    "lockfileSha256": "b91cb5ded2eab8d11f281d400e03f14dd1b8e49bafe2871cc923cc9c1fd01d76"
   }
 }

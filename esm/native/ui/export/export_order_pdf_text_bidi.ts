@@ -115,7 +115,7 @@ export function createOrderPdfTextBidiOps() {
       'if(!v){event.value=RLM;return;}',
       'v=v.replace(/([\\u0590-\\u08FF\\)\\]\\}:;,.!?])([ \\t]+)(?=[A-Za-z0-9])/g,function(_m,a){return a+NBSP;});',
       'v=v.replace(/([A-Za-z0-9])([ \\t]+)(?=[\\u0590-\\u08FF])/g,function(_m,a){return a+NBSP;});',
-      'var TOKEN="[A-Za-z0-9][A-Za-z0-9\\\\-\\\\._:@/\\\\\\\\+\\\\(\\\\)\\\\[\\\\]\\\\{\\\\}%&\\\\*\\\\#\\\\!\\\\\\\'\\\\\"<>=,;:\\\\?]*";',
+      'var TOKEN="[A-Za-z0-9][A-Za-z0-9\\\\-\\\\._:@/\\\\\\\\+\\\\(\\\\)\\\\[\\\\]\\\\{\\\\}%&\\\\*\\\\#\\\\!\\\\\\\'\\\\"<>=,;:\\\\?]*";',
       'var re=new RegExp(TOKEN+"(?:[ \\t]+"+TOKEN+")*","g");',
       'var lines=v.split(/\\r?\\n/);',
       'for(var i=0;i<lines.length;i++){lines[i]=lines[i].replace(re,function(m){return LRM+m+LRM;});}',
