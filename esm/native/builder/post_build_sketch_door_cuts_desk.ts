@@ -1,5 +1,8 @@
 import { planArchesOnDeskDoor } from './hinged_doors_module_ops_split.js';
-import { resolveSketchDoorSegmentPartId } from './post_build_sketch_door_cuts_rebuild_shared.js';
+import {
+  readSketchDoorBasePartId,
+  resolveSketchDoorSegmentPartId,
+} from './post_build_sketch_door_cuts_rebuild_shared.js';
 import type {
   SketchDoorCutsRuntime,
   SketchDoorRebuildSegment,
@@ -14,7 +17,8 @@ export function applyDeskLeafArchCuts(
 ): SketchDoorRebuildSegment[] {
   return leaves.flatMap((leaf, index) => {
     const partId = resolveSketchDoorSegmentPartId(basePartId, leaves.length, index);
-    const key = `splitarch_desk_${partId}`;
+    // Saved desk cuts use the base key for an undivided door.
+    const key = `splitarch_desk_${readSketchDoorBasePartId(partId)}`;
     const { yMin, yMax } = leaf;
     const deskArchScope = { key, yMin, yMax };
     const cuts = planArchesOnDeskDoor(

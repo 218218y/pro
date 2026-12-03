@@ -231,6 +231,33 @@ function renderDeskForDoorCut(
   return desk.plan.verticalRange;
 }
 
+test('a single leaf above a drawer and desk opening keeps its visual ID and saved desk cut key', () => {
+  const App: Record<string, unknown> = {};
+  const door = createDoorGroup();
+  getDoorsArray(App).push({ type: 'hinged', group: door } as any);
+  getDrawersArray(App).push({
+    group: createModuleExternalDrawerGroup({ yMin: 0, yMax: 0.7, drawerId: 'floor-stack' }),
+  } as any);
+  renderDeskForDoorCut(App, moduleDeskHost, 0.25);
+
+  applySketchExternalDrawerDoorCuts({
+    App: App as any,
+    THREE: FakeTHREE as any,
+    ctx: createCtx() as any,
+    cfg: {},
+    bodyMat: {},
+    globalFrontMat: {},
+    stackKey: 'top',
+  });
+
+  const leaves = door.children.filter(child => child.userData.__wpSketchDoorLeaf === true);
+  assert.deepEqual(
+    leaves.map(leaf => leaf.userData.partId),
+    ['d0_full']
+  );
+  assert.equal((leaves[0].userData.__wpDeskArchScope as { key: string }).key, 'splitarch_desk_d0');
+});
+
 test('edited desk clearances and independent arches rebuild the upper and lower fronts together', () => {
   const App: Record<string, unknown> = {};
   const door = createDoorGroup();

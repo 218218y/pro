@@ -1542,7 +1542,7 @@ test('stack-split lower module sketch external drawer cuts run bottom pass and k
   // The no-owner early-return path is covered by the no-op and stack-local runtime cases in this suite.
   assert.match(
     cutsSrc,
-    /const isCanonicalSourceDoor = partId === basePartId \|\| partId === `\$\{basePartId\}_full`;/
+    /const isCanonicalSourceDoor = partId === splitBasePartId \|\| partId === `\$\{splitBasePartId\}_full`;/
   );
   assert.match(cutsSrc, /const ownsDeferredSplit = deferredSplitModuleKeys\.has\(moduleKey\);/);
 });

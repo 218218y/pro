@@ -282,11 +282,11 @@ export function applySketchExternalDrawerDoorCuts(args: {
       const partId = typeof ud.partId === 'string' ? String(ud.partId) : `${moduleKey}_full`;
       const stacks = stacksByModule.get(moduleKey) || [];
       const deskCuts = desksByModule.get(moduleKey) ?? [];
-      const { basePartId, splitPosList } = readSketchDoorSplitSelection(cfg, partId);
+      const { basePartId: splitBasePartId, splitPosList } = readSketchDoorSplitSelection(cfg, partId);
       // Only the canonical source door may be rebuilt by this post-build pass.
       // Authored leaves such as d0_top/d0_bot/d0_mid1 normalize back to d0;
       // replaying split positions on them is the recursive 1 -> 3 -> 7 failure.
-      const isCanonicalSourceDoor = partId === basePartId || partId === `${basePartId}_full`;
+      const isCanonicalSourceDoor = partId === splitBasePartId || partId === `${splitBasePartId}_full`;
       if (!isCanonicalSourceDoor) {
         return deskCuts.length ? { stacks: [], deskOpenings: deskCuts, basePartId: partId } : null;
       }
@@ -305,7 +305,8 @@ export function applySketchExternalDrawerDoorCuts(args: {
       return {
         stacks,
         deskOpenings: deskCuts,
-        basePartId,
+        // A single surviving leaf keeps the source door's visual identity.
+        basePartId: partId,
         splitPosList: stacks.length || ownsDeferredSplit ? splitPosList : [],
         lineCutsY,
         fixedBelowY,

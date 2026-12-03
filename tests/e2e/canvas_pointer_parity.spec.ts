@@ -264,6 +264,88 @@ test.describe('Canvas pointer parity smoke', () => {
     expectNoRuntimeIssues(issues);
   });
 
+  test('a door above floor-level sketch drawers supports manual and arched engraving', async ({ page }) => {
+    const issues = collectRuntimeIssues(page);
+    await gotoSmokeApp(page);
+    const project = JSON.parse(
+      readFileSync('tests/fixtures/project_import/minimal_empty_owned_branches_project.json', 'utf8')
+    );
+    project.settings.wardrobeType = 'hinged';
+    project.settings.doorStyle = 'flat';
+    project.modulesConfiguration = [
+      { yAnchor: 'bottom', yNorm: 0 },
+      { yAnchor: 'center', yNormC: 0.42 },
+    ].map((placement, index) => ({
+      doors: 1,
+      layout: 'shelves',
+      isCustom: true,
+      gridDivisions: 6,
+      extDrawersCount: 0,
+      hasShoeDrawer: false,
+      customData: { shelves: [], rods: [], storage: false },
+      sketchExtras: { extDrawers: [{ id: `drawer-${index}`, count: 2, drawerHeightM: 0.2, ...placement }] },
+    }));
+    const loaded = waitForProjectActionEvent(page, 'load');
+    await page.getByTestId('header-project-load-input').setInputFiles({
+      name: 'sketch-drawers.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(project)),
+    });
+    expect((await loaded).ok).toBe(true);
+
+    const readLayouts = async () => {
+      const config = (await readDebugStoreState(page)).config as {
+        grooveLayoutMap: Record<string, unknown[]>;
+      };
+      return config.grooveLayoutMap;
+    };
+    await setDoorFeatureToggle(page, 'groovesEnabled', true);
+    await setDoorAuthoringMode(page, 'groove', true);
+    await page.getByTestId('design-groove-manual-button').click();
+    await page.locator('#wp-r-groove-draft-width').fill('16');
+    await page.locator('#wp-r-groove-draft-height').fill('22');
+    const clickLeaf = async (partId: string) => {
+      const target = await page.evaluate(id => {
+        const { canvas } = window.__WP_DEBUG__!;
+        for (let row = 0; row < 20; row++) {
+          const y = 0.25 - row * 0.025;
+          const hits = [];
+          for (let col = 0; col <= 40; col++) {
+            const x = 0.6 - col * 0.03;
+            if (canvas.inspectNdc(x, y)?.partId === id) hits.push({ x, y });
+          }
+          if (hits.length) return hits[Math.floor(hits.length / 2)];
+        }
+        return null;
+      }, partId);
+      if (!target) throw new Error(`Expected a reachable door leaf ${partId}`);
+      const canvas = page.locator('#viewer-container canvas').first();
+      const bounds = await canvas.boundingBox();
+      if (!bounds) throw new Error('Expected a visible viewer canvas');
+      const x = bounds.x + ((1 + target.x) * bounds.width) / 2;
+      const y = bounds.y + ((1 - target.y) * bounds.height) / 2;
+      await page.mouse.move(x, y);
+      await expect.poll(() => canvas.evaluate(node => (node as HTMLElement).style.cursor)).toBe('pointer');
+      await page.mouse.click(x, y);
+    };
+
+    for (const partId of ['d2_top', 'd1_full']) {
+      await clickLeaf(partId);
+      await expect
+        .poll(async () => (await readLayouts())[partId])
+        .toMatchObject([{ widthCm: 16, heightCm: 22 }]);
+      await clickLeaf(partId);
+      await expect.poll(async () => (await readLayouts())[partId]).toBeUndefined();
+    }
+
+    await page.getByTestId('design-groove-shape-arch').click();
+    await clickLeaf('d1_full');
+    await expect
+      .poll(async () => (await readLayouts()).d1_full)
+      .toMatchObject([{ arch: expect.any(Object) }]);
+    expectNoRuntimeIssues(issues);
+  });
+
   test('desk door leaves support restoration, curves, engraving and mirror placement @critical', async ({
     page,
   }, testInfo) => {
